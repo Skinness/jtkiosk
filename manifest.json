@@ -1,0 +1,19 @@
+{
+  "name": "Memphis Italian Festival Check-In",
+  "short_name": "MIF Check-In",
+  "description": "Kiosk check-in for Memphis Italian Festival",
+  "start_url": "/jtkoisk/",
+  "scope": "/jtkoisk/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1a1a2e",
+  "theme_color": "#1a1a2e",
+  "icons": [
+    {
+      "src": "fest.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

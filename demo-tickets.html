@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>MIF Demo Tickets</title>
+<style>
+    @page { size: letter; margin: 0.5in; }
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0.5in; }
+    .tickets { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .ticket {
+        border: 2px solid #009246;
+        border-radius: 10px;
+        padding: 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        page-break-inside: avoid;
+    }
+    .ticket-info { flex: 1; }
+    .ticket-header {
+        background: #009246;
+        color: white;
+        padding: 5px 10px;
+        border-radius: 5px;
+        font-size: 11px;
+        font-weight: bold;
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+    .ticket-name { font-size: 18px; font-weight: bold; margin: 5px 0; }
+    .ticket-type { font-size: 12px; color: #CE2B37; font-weight: bold; }
+    .ticket-type.vip { color: #CE2B37; }
+    .ticket-type.ga { color: #009246; }
+    .ticket-barcode { font-family: monospace; font-size: 9px; color: #666; margin-top: 8px; }
+    .ticket-qr { flex-shrink: 0; margin-left: 15px; }
+    .ticket-qr img { width: 120px; height: 120px; }
+    h1 { text-align: center; color: #1a1a2e; margin-bottom: 20px; }
+    .instructions {
+        text-align: center; font-size: 12px; color: #666;
+        margin-bottom: 20px; font-style: italic;
+    }
+</style>
+</head>
+<body>
+<h1>Memphis Italian Festival — Demo Tickets</h1>
+<p class="instructions">Scan these QR codes at the kiosk to test check-in</p>
+<div class="tickets">
+    <div class="ticket">
+        <div class="ticket-info">
+            <div class="ticket-header">Memphis Italian Festival 2026</div>
+            <div class="ticket-type ga">GENERAL ADMISSION</div>
+            <div class="ticket-name">Maria Rossi</div>
+            <div class="ticket-barcode">MIF2026-1001-ROSSI</div>
+        </div>
+        <div class="ticket-qr">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAYAAAA+VemSAAAAAklEQVR4AewaftIAAAUQSURBVO3BgY0dRwwFwTbxs2AQk38YDIJx2I7gMAL2tPekrvrn3/8hKVIhKVYhKVYhKVYhKVYhKVYhKVYhKVYhKVYhKVYhKdaHX9B90Nd2hxvdh1u7w43uw63d4S3dB31td7hRSIpVSIpVSIpVSIpVSIpVSIpVSIpVSIpVSIr14RvsDn+a7sNPtzs8rftwa3d40u7wp+k+PKmQFKuQFKuQFKuQFKuQFKuQFKuQFKuQFKuQFKuQFOvDy7oPb9kd3rI73Oo+3NgdbnUfbuwOCboPb9kd3lJIilVIilVIilVIilVIilVIilVIilVIilVIivVBr+g+PK378LTuw63dQb9XISlWISlWISlWISlWISlWISlWISlWISlWISlWISnWB71id7jVfXjL7qCfq5AUq5AUq5AUq5AUq5AUq5AUq5AUq5AUq5AU68PLdgf9XN2HW7vDW3aHv1EhKVYhKVYhKVYhKVYhKVYhKVYhKVYhKVYhKVYhKdaHb9B90Ne6D7d2hxvdh1u7w43uw1u6D/paISlWISlWISlWISlWISlWISlWISlWISlWISnWh1+wO+j36z7c2B1udR/esjvoGYWkWIWkWIWkWIWkWIWkWIWkWIWkWIWkWIWkWB9+Qffhxu5wq/vwtN3hRvfhLbvDre7Dje5Dgu7Djd3had2HW7vDje7D03aHG4WkWIWkWIWkWIWkWIWkWIWkWIWkWIWkWIWkWIWkWB9etjs8rftwY3d4WvfhRvfh1u7wlu7D03aHG92HW7vD07oPN3aHtxSSYhWSYhWSYhWSYhWSYhWSYhWSYhWSYhWSYn34BbvDje7Drd3hRvfhTd2HG7vD07oPb9kdntZ9uLE7PG13eFP34cbucKOQFKuQFKuQFKuQFKuQFKuQFKuQFKuQFKuQFKuQFOvDN9gdbnUfnrY7PG13uNF9uLE73NodEnQfbuwON7oPb9odfrpCUqxCUqxCUqxCUqxCUqxCUqxCUqxCUqxCUqwPL9sdbnQfbnUf/kbdh1u7w43uw9O6Dzd2h1vdhxu7w63uw09XSIpVSIpVSIpVSIpVSIpVSIpVSIpVSIpVSIpVSIr1IcTu8CfpPjxtd7jVfXjL7vCW7sObdocnFZJiFZJiFZJiFZJiFZJiFZJiFZJiFZJiFZJiffgF3Qd9bXd4S/fhTbvDT7c73Oo+/HSFpFiFpFiFpFiFpFiFpFiFpFiFpFiFpFiFpFgfvsHu8KfpPrxld7jRfXja7nCr+3Bjd7jRfbi1O/yNCkmxCkmxCkmxCkmxCkmxCkmxCkmxCkmxCkmxCkmxPrys+/CW3eEtu8Ot7sPTdocb3Ydbu8ON7sON3eFW9+Fpu8NPV0iKVUiKVUiKVUiKVUiKVUiKVUiKVUiKVUiK9UGv6D4k2B1udR9u7A43ug+3doe3dB9u7Q5PKiTFKiTFKiTFKiTFKiTFKiTFKiTFKiTFKiTFKiTF+qAfb3e40X241X142u5wo/vwtO7Djd3hVvfhxu7wlkJSrEJSrEJSrEJSrEJSrEJSrEJSrEJSrEJSrA8v2x3+RrvDre6DvrY73Og+/EkKSbEKSbEKSbEKSbEKSbEKSbEKSbEKSbEKSbEKSbE+fIPug77WfXja7vC07sOt7sOTdoen7Q5P6z7c2h2eVEiKVUiKVUiKVUiKVUiKVUiKVUiKVUiKVUiK9c+//0NSpEJSrEJSrEJSrEJSrEJSrEJSrEJSrEJSrEJSrP8ANwIORtEokRAAAAAASUVORK5CYII=" alt="QR: MIF2026-1001-ROSSI">
+        </div>
+    </div>
+    <div class="ticket">
+        <div class="ticket-info">
+            <div class="ticket-header">Memphis Italian Festival 2026</div>
+            <div class="ticket-type vip">VIP</div>
+            <div class="ticket-name">Giuseppe Conti</div>
+            <div class="ticket-barcode">MIF2026-1002-CONTI</div>
+        </div>
+        <div class="ticket-qr">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAYAAAA+VemSAAAAAklEQVR4AewaftIAAATwSURBVO3Bga0kx5IEQWdgtEghSn8xSoiUg0cBDoteoMnZeN/N/vr7H0iqFCTVCpJqBUm1gqRaQVKtIKlWkFQrSKoVJNUKkmp9+A0zB/3a7uWJmcNTu5cnZg5v2728beagX9u9PBEk1QqSagVJtYKkWkFSrSCpVpBUK0iqFSTV+vAv2L38NDOHN+1e3rZ7+Ul2Lz/NzOFNQVKtIKlWkFQrSKoVJNUKkmoFSbWCpFpBUq0gqdaHL5s5fMvupcHM4W27l59k5vAtu5dvCZJqBUm1gqRaQVKtIKlWkFQrSKoVJNUKkmp90FfMHJ7avUj/nyCpVpBUK0iqFSTVCpJqBUm1gqRaQVKtIKlWkFTrg/54M4cndi9vmzk8tXvRfytIqhUk1QqSagVJtYKkWkFSrSCpVpBUK0iq9eHLdi/6780cnti9NNi9/C8KkmoFSbWCpFpBUq0gqVaQVCtIqhUk1QqSagVJtT78C2YOes/u5YmZw1O7lydmDk/tXt40c9CvBUm1gqRaQVKtIKlWkFQrSKoVJNUKkmoFSbU+/Ibdi/57M4cndi9PzRy+ZfeidwRJtYKkWkFSrSCpVpBUK0iqFSTVCpJqBUm1PvyGmcMTu5dvmjk8sXt5aubwLbuXJ2YOb9u9PDVz+El2L2+bOTyxe3kiSKoVJNUKkmoFSbWCpFpBUq0gqVaQVCtIqhUk1frwZTOHJ3Yvb5s5PLV7+ZaZwxO7l7fNHL5l9/K2mcNTM4c/XZBUK0iqFSTVCpJqBUm1gqRaQVKtIKlWkFTrr7//wctmDnrP7uWJmcPbdi/fMnN42+7lJwmSagVJtYKkWkFSrSCpVpBUK0iqFSTVCpJqBUm1PvwP2728bebwxO7lp5k5PLF7eWL38tTM4VtmDm/bvTwRJNUKkmoFSbWCpFpBUq0gqVaQVCtIqhUk1frwG2YOb9u9PDFzeGr38raZw5tmDk/tXp7Yvbxt5vDU7uWJmUODmcMTu5dvCZJqBUm1gqRaQVKtIKlWkFQrSKoVJNUKkmoFSbX++vsf6D83c3jb7uWpmcMTu5cGM4cndi8/SZBUK0iqFSTVCpJqBUm1gqRaQVKtIKlWkFTrw2+YOejXdi9v2708MXN428zhbbuXJ2YOb5s5vG338i1BUq0gqVaQVCtIqhUk1QqSagVJtYKkWkFSrQ//gt3LTzNzeNPu5W27l6dmDm/bvfwku5cnZg5P7V7eFCTVCpJqBUm1gqRaQVKtIKlWkFQrSKoVJNUKkmp9+LKZw7fsXr5l5vBNu5cnZg5PzRzetHt5aubwxO7lqZnDny5IqhUk1QqSagVJtYKkWkFSrSCpVpBUK0iq9UFfsXt5aubwxO7lqZnD23YvT8wcnpg5/DQzhyd2L08ESbWCpFpBUq0gqVaQVCtIqhUk1QqSagVJtYKkWh/0x9u9PDFzeGr38sTMocHu5YmZw1O7lz9dkFQrSKoVJNUKkmoFSbWCpFpBUq0gqVaQVOvDl+1e9Gszhyd2Lw12L2+bObxt5vDE7uWpmcMTu5cngqRaQVKtIKlWkFQrSKoVJNUKkmoFSbWCpFpBUq0P/4KZg35t5vBNM4e3zRye2L18y+7lqZnDEzOHbwmSagVJtYKkWkFSrSCpVpBUK0iqFSTVCpJq/fX3P5BUKUiqFSTVCpJqBUm1gqRaQVKtIKlWkFQrSKr1f8Xq/1hy0dUVAAAAAElFTkSuQmCC" alt="QR: MIF2026-1002-CONTI">
+        </div>
+    </div>
+    <div class="ticket">
+        <div class="ticket-info">
+            <div class="ticket-header">Memphis Italian Festival 2026</div>
+            <div class="ticket-type ga">GENERAL ADMISSION</div>
+            <div class="ticket-name">Francesca DeLuca</div>
+            <div class="ticket-barcode">MIF2026-1003-DELUCA</div>
+        </div>
+        <div class="ticket-qr">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAYAAAA+VemSAAAAAklEQVR4AewaftIAAATLSURBVO3BgZEkxxEEwUDaalFCtP5itBAlBwgJ3gbGee7nMdz/+vsfSKoUJNUKkmoFSbWCpFpBUq0gqVaQVCtIqhUk1QqSan34F2YO+rXdy9tmDk/sXt42c3hq9/LEzEG/tnt5IkiqFSTVCpJqBUm1gqRaQVKtIKlWkFQrSKr14TfYvfw0M4dv2b28bebwxO7lW3YvP83M4U1BUq0gqVaQVCtIqhUk1QqSagVJtYKkWkFSrSCp1ocvmzl8y+7lW2YOT+1enpg5PLV7eWLm8NTu5VtmDt+ye/mWIKlWkFQrSKoVJNUKkmoFSbWCpFpBUq0gqdYH/fFmDt+ye9GfK0iqFSTVCpJqBUm1gqRaQVKtIKlWkFQrSKoVJNX6oB9j9/K2mcNTuxf9bwVJtYKkWkFSrSCpVpBUK0iqFSTVCpJqBUm1PnzZ7kX6b+1e/h8FSbWCpFpBUq0gqVaQVCtIqhUk1QqSagVJtYKkWh9+g5mD3rN7eWLm8NTu5U83c9CvBUm1gqRaQVKtIKlWkFQrSKoVJNUKkmoFSbU+/Au7F/25di8Ndi96R5BUK0iqFSTVCpJqBUm1gqRaQVKtIKlWkFTrw78wc3hi9/LUzOEn2b08sXt5aubwxO6lwczhJ9m9fEuQVCtIqhUk1QqSagVJtYKkWkFSrSCpVpBUK0iq9eFf2L28bffytpnDE7uXt80c3rZ7+Ul2L0/MHJ7avTwxc/hJgqRaQVKtIKlWkFQrSKoVJNUKkmoFSbWCpFoffoOZw08zc3hi9/LEzOGpmcPbdi9P7F705wqSagVJtYKkWkFSrSCpVpBUK0iqFSTVCpJqBUm1PvwGu5cGM4endi9PzBye2L08NXNoMHN4YvfyxO6lwczhbbuXJ4KkWkFSrSCpVpBUK0iqFSTVCpJqBUm1gqRaH36DmcNPM3N4YvfyxMyhwczhbTOHJ3YvT80cnti9PDVz+NMFSbWCpFpBUq0gqVaQVCtIqhUk1QqSagVJtYKkWh9+g92L/vd2L2/bvTw1c3jTzOGbdi9PzBy+JUiqFSTVCpJqBUm1gqRaQVKtIKlWkFQrSKr119//4KGZg35t9/K2mcPbdi9PzBzetnt5Yubw1O6lwczhid3LE0FSrSCpVpBUK0iqFSTVCpJqBUm1gqRaQVKtD7/B7uWnmTm8aebwTTOHt+1efpKZw9t2L28KkmoFSbWCpFpBUq0gqVaQVCtIqhUk1QqSagVJtT582czhW3Yv+hlmDk/sXt62e3lq5vDE7uWJIKlWkFQrSKoVJNUKkmoFSbWCpFpBUq0gqdYH/Ri7l6dmDt8yc3hi9/LUzKHB7uVNQVKtIKlWkFQrSKoVJNUKkmoFSbWCpFpBUq0gqdYH/fF2L9+ye3lq5vDE7uWJmYN+LUiqFSTVCpJqBUm1gqRaQVKtIKlWkFQrSKr14ct2L/+Pdi9vmzm8bebwLbuXb9q9vG3m8MTu5YkgqVaQVCtIqhUk1QqSagVJtYKkWkFSrSCpVpBU68NvMHPQr80cntq9PLF7eWrm8Lbdy5tmDm/bvTw1c3hi9/LU7uVNQVKtIKlWkFQrSKoVJNUKkmoFSbWCpFpBUq2//v4HkioFSbWCpFpBUq0gqVaQVCtIqhUk1QqSagVJtf4DAa33CE8Hr5cAAAAASUVORK5CYII=" alt="QR: MIF2026-1003-DELUCA">
+        </div>
+    </div>
+    <div class="ticket">
+        <div class="ticket-info">
+            <div class="ticket-header">Memphis Italian Festival 2026</div>
+            <div class="ticket-type vip">VIP</div>
+            <div class="ticket-name">Antonio Bianchi</div>
+            <div class="ticket-barcode">MIF2026-1004-BIANCHI</div>
+        </div>
+        <div class="ticket-qr">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAYAAAA+VemSAAAAAklEQVR4AewaftIAAAT2SURBVO3BgY0VSRAFwaT0vSgj2n8zyoiyg8OCVSMNN7wlI378/AVJkQpJsQpJsQpJsQpJsQpJsQpJsQpJsQpJsQpJsQpJsT78hu6DvrY73Og+PG13SNB90Nd2hxuFpFiFpFiFpFiFpFiFpFiFpFiFpFiFpFiFpFgf/oDd4bvpPrxld7jRfbi1O/ztdofvpvvwpEJSrEJSrEJSrEJSrEJSrEJSrEJSrEJSrEJSrEJSrA8v6z68ZXd4y+5wq/vwtO7D03aHt3Qf3rI7vKWQFKuQFKuQFKuQFKuQFKuQFKuQFKuQFKuQFOuDXtF9eNrucKv7oHyFpFiFpFiFpFiFpFiFpFiFpFiFpFiFpFiFpFiFpFgf9Ird4Vb34Ub34Wm7g/5ehaRYhaRYhaRYhaRYhaRYhaRYhaRYhaRYhaRYH162O+hru4O+tjv8iwpJsQpJsQpJsQpJsQpJsQpJsQpJsQpJsQpJsQpJsT78Ad0Hfa37cGt3uNF9uLU73Og+3NodntR90NcKSbEKSbEKSbEKSbEKSbEKSbEKSbEKSbEKSbE+/IbdQf+/7sON3eFW9+Etu4OeUUiKVUiKVUiKVUiKVUiKVUiKVUiKVUiKVUiK9eE3dB9u7A63ug9P2x1udB/esjv8q7oPN3aHp3Ufbu0ON7oPT9sdbhSSYhWSYhWSYhWSYhWSYhWSYhWSYhWSYhWSYhWSYv34+QsP6z7c2h30jO7Dm3aHJ3Ufbu0ON7oPT9sd3lJIilVIilVIilVIilVIilVIilVIilVIilVIivXhN3QfbuwOb+o+3NgdbnUfbuwOT+s+vGV3eFr34cbu8LTd4U3dhxu7w41CUqxCUqxCUqxCUqxCUqxCUqxCUqxCUqxCUqxCUqwPL+s+PG13eNrucKP7cGN3uLU7vKX78Jbuw5t2h79dISlWISlWISlWISlWISlWISlWISlWISlWISnWhz+g+3Brd7jRfXhT9+HG7vC07sN3sjs8rftwY3e41X342xWSYhWSYhWSYhWSYhWSYhWSYhWSYhWSYhWSYhWSYv34+Qv633Ufbu0Ob+k+PG13eFr3IcHu8KRCUqxCUqxCUqxCUqxCUqxCUqxCUqxCUqxCUqwPv6H7oK/tDk/rPtzYHW51H27sDt/J7nCr+/C3KyTFKiTFKiTFKiTFKiTFKiTFKiTFKiTFKiTF+vAH7A7fTffhLbvDW7oPt3aHJ3Ufbu0Ob9kdbnUfbuwONwpJsQpJsQpJsQpJsQpJsQpJsQpJsQpJsQpJsQpJsT68rPvwlt3hLbvDre7Djd3habvD07oPN3aHW92Hp+0OT9sdnlRIilVIilVIilVIilVIilVIilVIilVIilVIivVBr+g+3NodbnQfbu0OT+s+3NgdbnQfbu0Ob+k+3NodnlRIilVIilVIilVIilVIilVIilVIilVIilVIilVIivVB38bucKv78J10H27sDre6Dzd2h7cUkmIVkmIVkmIVkmIVkmIVkmIVkmIVkmIVkmJ9eNnu8C/aHZ7WfXjT7vCW3eFG9+E7KSTFKiTFKiTFKiTFKiTFKiTFKiTFKiTFKiTFKiTF+vAHdB/0te7D03aHp3Uf3rI7PG13eFr34dbu8KRCUqxCUqxCUqxCUqxCUqxCUqxCUqxCUqxCUqwfP39BUqRCUqxCUqxCUqxCUqxCUqxCUqxCUqxCUqxCUqz/APWTDXX5ELrWAAAAAElFTkSuQmCC" alt="QR: MIF2026-1004-BIANCHI">
+        </div>
+    </div>
+    <div class="ticket">
+        <div class="ticket-info">
+            <div class="ticket-header">Memphis Italian Festival 2026</div>
+            <div class="ticket-type ga">FAMILY PASS</div>
+            <div class="ticket-name">Sofia Marchetti</div>
+            <div class="ticket-barcode">MIF2026-1005-MARCHETTI</div>
+        </div>
+        <div class="ticket-qr">
+            <img src="data:image/png;base64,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" alt="QR: MIF2026-1005-MARCHETTI">
+        </div>
+    </div>
+    <div class="ticket">
+        <div class="ticket-info">
+            <div class="ticket-header">Memphis Italian Festival 2026</div>
+            <div class="ticket-type ga">STAFF</div>
+            <div class="ticket-name">Test Guest</div>
+            <div class="ticket-barcode">TEST</div>
+        </div>
+        <div class="ticket-qr">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAADwCAYAAAA+VemSAAAAAklEQVR4AewaftIAAAT7SURBVO3BgY0dxpIEwWRhvWgjxn8zxoi2g0cDDsIIePrLIjPix89fkFQpSKoVJNUKkmoFSbWCpFpBUq0gqVaQVCtIqhUk1friX5g56J/tXj5t5tBg9/Ji5qB/tnt5ESTVCpJqBUm1gqRaQVKtIKlWkFQrSKoVJNX64j+we/nTzBy+y+7lxczh1e7ld7d7+dPMHD4pSKoVJNUKkmoFSbWCpFpBUq0gqVaQVCtIqhUk1frim80cvsvu5bvMHF7tXj5t5vBpu5fvMnP4LruX7xIk1QqSagVJtYKkWkFSrSCpVpBUK0iqFSTVCpJqBUm1gqRaQVKtIKlWkFQrSKoVJNUKkmoFSbWCpFpf6Lc3c3ixe/m0mYN+X0FSrSCpVpBUK0iqFSTVCpJqBUm1gqRaQVKtL77Z7kX/ezOHF7uXBruXv1GQVCtIqhUk1QqSagVJtYKkWkFSrSCpVpBUK0iq9cV/YOagz9m9vJg5vNq9vJg5vNq9fNLMQf8sSKoVJNUKkmoFSbWCpFpBUq0gqVaQVCtIqvXj5y/of27m8Gr3Iv1/gqRaQVKtIKlWkFQrSKoVJNUKkmoFSbWCpFpf/Aszhxe7l1czhz/J7uXF7uXVzOHF7uXVzOHF7uXTZg5/kt3LdwmSagVJtYKkWkFSrSCpVpBUK0iqFSTVCpJqBUm1vvgD7V5ezBxe7V4+aebQYObwXXYvDWYOn7Z7eREk1QqSagVJtYKkWkFSrSCpVpBUK0iqFSTV+vHzFwrMHF7tXj5t5vAn2b28mDm82r28mDl82u7lu8wcXu1ePilIqhUk1QqSagVJtYKkWkFSrSCpVpBUK0iqFSTV+vHzFx7NHF7sXv5WM4fvsnt5NXP43e1evtPM4cXu5dXM4cXu5UWQVCtIqhUk1QqSagVJtYKkWkFSrSCpVpBU64tvNnN4sXt5NXP4k+xePm338mLm8Gr38kkzh1e7lxczh++0e/mkIKlWkFQrSKoVJNUKkmoFSbWCpFpBUq0gqVaQVOuLf2H38mm7l0/bvfzuZg6fNnN4tXv5G+1eXs0cXswcXu1ePilIqhUk1QqSagVJtYKkWkFSrSCpVpBUK0iq9ePnLzyaOeif7V4+bebwXXYvr2YOL3YvnzZzeLF7+bSZw6vdyycFSbWCpFpBUq0gqVaQVCtIqhUk1QqSagVJtb74D+xe/jQzh0+aObzavTTYvXzSzOE7zRxe7F5ezRxe7F5eBEm1gqRaQVKtIKlWkFQrSKoVJNUKkmoFSbWCpFpffLOZw3fZvfytZg4vdi+vZg4vdi8vdi+vZg4Ndi+fFCTVCpJqBUm1gqRaQVKtIKlWkFQrSKoVJNX6Qr+9mcOL3cunzRw+bebwYvfyavfyYubwavfyuwuSagVJtYKkWkFSrSCpVpBUK0iqFSTVCpJqBUm1vtBvb/fyabuXFzOHV7uXFzOHFzOHV7uXF7uXP0mQVCtIqhUk1QqSagVJtYKkWkFSrSCpVpBU64tvtnv5G+1eXs0cGswcPmn38mkzh1e7l0+bObzYvbwIkmoFSbWCpFpBUq0gqVaQVCtIqhUk1QqSagVJtb74D8wc9M9mDp+2e/m0mcOr3csnzRxe7V5e7F5ezRxe7F5e7V4+KUiqFSTVCpJqBUm1gqRaQVKtIKlWkFQrSKr14+cvSKoUJNUKkmoFSbWCpFpBUq0gqVaQVCtIqhUk1fo/CaEYAO9VqhcAAAAASUVORK5CYII=" alt="QR: TEST">
+        </div>
+    </div>
+</div>
+</body>
+</html>

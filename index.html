@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="color-scheme" content="dark">
+  <title>Memphis Italian Festival — Check-In</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="fest.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <style>
+/* ============================================
+ * Memphis Italian Festival — Kiosk Check-In
+ * Designed for Samsung Tab A9+ (11", 1920x1200)
+ * in Chrome fullscreen kiosk mode.
+ * ============================================ */
+:root {
+  --color-green: #009246;
+  --color-green-dark: #006d34;
+  --color-white: #ffffff;
+  --color-red: #CE2B37;
+  --color-red-dark: #a11e28;
+  --color-amber: #d4a017;
+  --color-amber-dark: #a67c00;
+  --color-bg: #1a1a2e;
+  --color-bg-light: #22223a;
+  --color-text: #f0f0f0;
+  --color-text-muted: #9e9eb8;
+  --color-text-dim: #9a9ab8;
+  --color-surface: rgba(255, 255, 255, 0.05);
+  --gradient-success: linear-gradient(145deg, #064a1a 0%, #0d7a30 40%, #0a5e24 100%);
+  --gradient-error: linear-gradient(145deg, #4a0610 0%, #7a0d1a 40%, #5e0a14 100%);
+  --gradient-already: linear-gradient(145deg, #4a3a06 0%, #7a620d 40%, #5e4c0a 100%);
+  --font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  --font-size-xs: 1rem;
+  --font-size-sm: 1.25rem;
+  --font-size-base: 1.5rem;
+  --font-size-lg: 1.875rem;
+  --font-size-xl: 2.25rem;
+  --font-size-2xl: 3rem;
+  --font-size-3xl: 4rem;
+  --font-size-4xl: 5rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --duration-fast: 200ms;
+  --duration-normal: 350ms;
+  --duration-slow: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+  --flag-height: 6px;
+  --stats-height: 48px;
+}
+*,*::before,*::after { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html { -webkit-user-select:none; user-select:none; -webkit-text-size-adjust:100%; }
+body { font-family:var(--font-family); background:var(--color-bg); color:var(--color-text); height:100vh; height:100dvh; overflow:hidden; display:flex; flex-direction:column; align-items:center; line-height:1.4; -webkit-font-smoothing:antialiased; }
+img { display:block; max-width:100%; }
+.flag-stripe { width:100%; height:var(--flag-height); display:flex; flex-shrink:0; }
+.flag-stripe__band--green { flex:1; background:var(--color-green); }
+.flag-stripe__band--white { flex:1; background:var(--color-white); }
+.flag-stripe__band--red { flex:1; background:var(--color-red); }
+.header { display:flex; flex-direction:column; align-items:center; padding:var(--space-xl) var(--space-lg) var(--space-md); flex-shrink:0; }
+.header__logo { width:180px; height:180px; border-radius:50%; object-fit:cover; margin-bottom:var(--space-md); image-rendering:auto; box-shadow: 0 0 0 3px rgba(255,255,255,0.08), 0 4px 24px rgba(0,0,0,0.4); }
+.header__title { font-size:var(--font-size-xl); font-weight:700; color:var(--color-text); text-align:center; letter-spacing:0.12em; text-transform:uppercase; }
+.header__subtitle { font-size:var(--font-size-sm); font-weight:400; color:var(--color-text-muted); margin-top:var(--space-xs); letter-spacing:0.06em; text-transform:uppercase; }
+.content { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; padding:var(--space-lg); min-height:0; }
+.scan-prompt { text-align:center; animation:scan-prompt-pulse 2.8s var(--ease-in-out) infinite; will-change:transform,opacity; }
+.scan-prompt__icon { font-size:6rem; margin-bottom:var(--space-lg); line-height:1; filter:drop-shadow(0 2px 12px rgba(0,146,70,0.25)); }
+.scan-prompt__text { font-size:var(--font-size-2xl); font-weight:500; color:var(--color-text); letter-spacing:0.02em; }
+.scan-prompt__subtext { font-size:var(--font-size-lg); color:var(--color-text-muted); margin-top:var(--space-sm); }
+@keyframes scan-prompt-pulse { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.78;transform:scale(0.985);} }
+.scan-input { position:absolute; left:-9999px; width:1px; height:1px; opacity:0; pointer-events:none; }
+.loading { display:none; text-align:center; }
+.loading--active { display:flex; flex-direction:column; align-items:center; }
+.loading__spinner { width:48px; height:48px; border:3px solid rgba(255,255,255,0.1); border-top-color:var(--color-green); border-radius:50%; animation:loading-spin 0.75s linear infinite; margin-bottom:var(--space-md); }
+.loading__text { font-size:var(--font-size-lg); color:var(--color-text-muted); font-weight:400; }
+@keyframes loading-spin { to{transform:rotate(360deg);} }
+.result-overlay { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:100; padding:var(--space-2xl); will-change:transform,opacity; opacity:0; visibility:hidden; transform:scale(1.04); transition: opacity var(--duration-normal) var(--ease-out), visibility var(--duration-normal), transform var(--duration-normal) var(--ease-out); }
+.result-overlay--active { opacity:1; visibility:visible; transform:scale(1); }
+.result-overlay--success { background:var(--gradient-success); }
+.result-overlay--error { background:var(--gradient-error); }
+.result-overlay--already { background:var(--gradient-already); }
+.result-overlay__icon { font-size:8rem; line-height:1; margin-bottom:var(--space-xl); animation:result-icon-pop var(--duration-slow) var(--ease-out) both; }
+@keyframes result-icon-pop { 0%{transform:scale(0.3);opacity:0;} 50%{transform:scale(1.12);} 100%{transform:scale(1);opacity:1;} }
+.result-overlay__name { font-size:var(--font-size-3xl); font-weight:700; text-align:center; margin-bottom:var(--space-sm); letter-spacing:0.01em; animation:result-text-slide var(--duration-normal) var(--ease-out) 100ms both; }
+.result-overlay__message { font-size:var(--font-size-xl); font-weight:400; text-align:center; opacity:0.9; animation:result-text-slide var(--duration-normal) var(--ease-out) 200ms both; }
+.result-overlay__time { font-size:var(--font-size-sm); color:rgba(255,255,255,0.65); margin-top:var(--space-xl); animation:result-text-slide var(--duration-normal) var(--ease-out) 300ms both; }
+@keyframes result-text-slide { from{transform:translateY(16px);opacity:0;} to{transform:translateY(0);opacity:1;} }
+.stats-bar { width:100%; height:var(--stats-height); padding:0 var(--space-lg); background:var(--color-surface); display:flex; justify-content:space-between; align-items:center; font-size:var(--font-size-sm); color:var(--color-text-dim); flex-shrink:0; border-top:1px solid rgba(255,255,255,0.04); }
+.stats-bar__connection { display:flex; align-items:center; gap:var(--space-sm); }
+.stats-bar__dot { display:inline-block; width:8px; height:8px; border-radius:50%; flex-shrink:0; transition:background var(--duration-fast); }
+.stats-bar__dot--online { background:var(--color-green); box-shadow:0 0 6px rgba(0,146,70,0.5); }
+.stats-bar__dot--offline { background:var(--color-red); box-shadow:0 0 6px rgba(206,43,55,0.5); }
+.stats-bar__counts { display:flex; align-items:center; gap:var(--space-xs); }
+.stats-bar__checked-in { color:var(--color-green); font-weight:600; font-variant-numeric:tabular-nums; }
+.stats-bar__total { font-variant-numeric:tabular-nums; }
+.mascot { position:fixed; bottom:calc(var(--stats-height) + var(--space-md)); right:var(--space-lg); width:100px; height:auto; object-fit:contain; opacity:0.15; pointer-events:none; z-index:1; filter:grayscale(0.2); }
+@media (orientation:portrait) {
+  .header__logo { width:120px; height:120px; }
+  .header__title { font-size:var(--font-size-lg); }
+  .scan-prompt__icon { font-size:3.5rem; }
+  .scan-prompt__text { font-size:var(--font-size-xl); }
+  .result-overlay__icon { font-size:5rem; }
+  .result-overlay__name { font-size:var(--font-size-2xl); }
+  .result-overlay__message { font-size:var(--font-size-lg); }
+  .mascot { width:72px; }
+}
+@media (max-height:600px) {
+  .header { padding:var(--space-md) var(--space-md) var(--space-sm); }
+  .header__logo { width:90px; height:90px; }
+  .scan-prompt__icon { font-size:3rem; margin-bottom:var(--space-md); }
+  .result-overlay__icon { font-size:4rem; }
+  .result-overlay__name { font-size:var(--font-size-xl); }
+}
+:focus-visible { outline:3px solid var(--color-green); outline-offset:2px; }
+.scan-input:focus { outline:none; }
+@media (prefers-reduced-motion:reduce) {
+  .scan-prompt { animation:none; }
+  .result-overlay { transition:opacity var(--duration-fast); transform:none; }
+  .result-overlay--active { transform:none; }
+  .result-overlay__icon { animation:none; }
+  .result-overlay__name,.result-overlay__message,.result-overlay__time { animation:none; }
+  .loading__spinner { animation-duration:1.5s; }
+}
+  </style>
+</head>
+<body>
+
+  <div class="flag-stripe" role="presentation">
+    <div class="flag-stripe__band--green"></div>
+    <div class="flag-stripe__band--white"></div>
+    <div class="flag-stripe__band--red"></div>
+  </div>
+
+  <header class="header">
+    <img src="fest.png" alt="Memphis Italian Festival logo" id="adminLogo" class="header__logo" width="180" height="180">
+    <h1 class="header__title">Memphis Italian Festival</h1>
+    <p class="header__subtitle">Guest Check-In</p>
+  </header>
+
+  <main class="content">
+    <div class="scan-prompt" id="scanPrompt">
+      <div class="scan-prompt__icon" aria-hidden="true">
+        <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#f0f0f0" stroke-width="2" stroke-linecap="round">
+          <path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/>
+          <line x1="5" y1="12" x2="19" y2="12"/>
+        </svg>
+      </div>
+      <p class="scan-prompt__text">Scan Your QR Code</p>
+      <p class="scan-prompt__subtext">Hold your ticket up to the scanner</p>
+    </div>
+
+    <div class="loading" id="loading" aria-live="polite">
+      <div class="loading__spinner" aria-hidden="true"></div>
+      <p class="loading__text">Looking you up&hellip;</p>
+    </div>
+  </main>
+
+  <!-- Scanner input captured via document keydown — no hidden input needed -->
+
+  <div class="result-overlay" id="resultOverlay" role="status" aria-live="assertive">
+    <div class="result-overlay__icon" id="resultIcon" aria-hidden="true"></div>
+    <p class="result-overlay__name" id="resultName"></p>
+    <p class="result-overlay__message" id="resultMessage"></p>
+    <p class="result-overlay__time" id="resultTime"></p>
+  </div>
+
+  <footer class="stats-bar">
+    <div class="stats-bar__connection">
+      <span class="stats-bar__dot" id="connectionDot" aria-hidden="true"></span>
+      <span id="connectionStatus">Checking&hellip;</span>
+    </div>
+    <div class="stats-bar__counts">
+      Checked in:
+      <span class="stats-bar__checked-in" id="checkedInCount">0</span>
+      /
+      <span class="stats-bar__total" id="totalCount">0</span>
+    </div>
+  </footer>
+
+  <img src="luigi.avif" alt="" class="mascot" role="presentation">
+
+<script>
+// ============================================
+// CONFIG
+// ============================================
+var CONFIG = {
+    SHEET_API_URL: 'https://script.google.com/macros/s/AKfycbwnGt5TefoAcM_4t7JN1H6pCCGxiWIriCFXEktna64y3h5cY64KpGu-Ay7uANAvCGsa/exec',
+    EVENTBRITE_API_URL: '',
+    EVENTBRITE_TOKEN: '',
+    RESULT_DISPLAY_TIME: 3000,
+    SCANNER_SUBMIT_KEY: 'Enter',
+};
+
+// ============================================
+// STATE
+// ============================================
+var participants = {};
+var checkedIn = new Set();
+var lastScanTime = 0;
+var resultTimeout = null;
+var isProcessing = false;
+
+var SCAN_DEBOUNCE_MS = 1000;
+var CHECKED_IN_KEY = 'checkedIn';
+var WRITE_QUEUE_KEY = 'writeQueue';
+var MAX_RETRIES = 3;
+var MAX_QUEUE_SIZE = 500;
+
+// ============================================
+// DOM REFERENCES
+// ============================================
+var scanPrompt = document.getElementById('scanPrompt');
+var loadingEl = document.getElementById('loading');
+var resultOverlay = document.getElementById('resultOverlay');
+var resultIcon = document.getElementById('resultIcon');
+var resultName = document.getElementById('resultName');
+var resultMessage = document.getElementById('resultMessage');
+var resultTime = document.getElementById('resultTime');
+var connectionDot = document.getElementById('connectionDot');
+var connectionStatus = document.getElementById('connectionStatus');
+var checkedInCount = document.getElementById('checkedInCount');
+var totalCount = document.getElementById('totalCount');
+
+// ============================================
+// SCANNER INPUT — Document-level keystroke capture
+// The USB HID scanner types characters rapidly then sends Enter.
+// We capture all keystrokes on the document itself — no hidden
+// input needed. This works reliably on Android Chrome.
+// ============================================
+var scanBuffer = '';
+var scanBufferTimer = null;
+
+document.addEventListener('keydown', function(e) {
+    // Ignore modifier keys
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+
+    if (e.key === 'Enter') {
+        e.preventDefault();
+        var code = scanBuffer.trim();
+        scanBuffer = '';
+        if (scanBufferTimer) { clearTimeout(scanBufferTimer); scanBufferTimer = null; }
+
+        if (code.length === 0 || code.length > 200) return;
+
+        var now = Date.now();
+        if (now - lastScanTime < SCAN_DEBOUNCE_MS) return;
+        lastScanTime = now;
+
+        handleScan(code);
+    } else if (e.key.length === 1) {
+        // Single printable character — add to buffer
+        scanBuffer += e.key;
+
+        // Clear buffer if no Enter arrives within 500ms
+        // (prevents stale chars from manual keyboard use)
+        if (scanBufferTimer) clearTimeout(scanBufferTimer);
+        scanBufferTimer = setTimeout(function() { scanBuffer = ''; }, 500);
+    }
+});
+
+// ============================================
+// PARTICIPANT DATA
+// ============================================
+
+async function loadParticipants() {
+    var cacheKey = 'participants';
+    var cached = localStorage.getItem(cacheKey);
+    if (cached) {
+        try {
+            var parsed = JSON.parse(cached);
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                Object.assign(participants, parsed);
+                console.log('[api] Restored ' + Object.keys(parsed).length + ' participants from cache');
+            } else {
+                localStorage.removeItem(cacheKey);
+            }
+        } catch (e) {
+            localStorage.removeItem(cacheKey);
+        }
+    }
+
+    if (CONFIG.EVENTBRITE_API_URL) {
+        try {
+            var headers = CONFIG.EVENTBRITE_TOKEN ? { 'Authorization': 'Bearer ' + CONFIG.EVENTBRITE_TOKEN } : {};
+            var resp = await fetch(CONFIG.EVENTBRITE_API_URL, { headers: headers });
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            var data = await resp.json();
+            var attendees = data.attendees || data;
+            if (Array.isArray(attendees)) {
+                attendees.forEach(function(a) {
+                    var id = a.barcode || a.id || a.order_id;
+                    if (!id) return;
+                    participants[id] = {
+                        name: a.name || ((a.first_name || '') + ' ' + (a.last_name || '')).trim(),
+                        email: a.email || (a.profile && a.profile.email) || '',
+                        ticket: a.ticket_class_name || a.ticket_type || 'General Admission',
+                        orderId: a.order_id || a.id,
+                    };
+                });
+                try { localStorage.setItem(cacheKey, JSON.stringify(participants)); } catch(e) {}
+            }
+        } catch (e) {
+            console.warn('[api] Eventbrite fetch failed:', e.message);
+        }
+    }
+
+    if (Object.keys(participants).length === 0) {
+        loadDemoData();
+    }
+    return Object.keys(participants).length;
+}
+
+function loadDemoData() {
+    var demo = {
+        'MIF2026-1001-ROSSI': { name: 'Maria Rossi', email: 'maria.rossi@example.com', ticket: 'General Admission', orderId: '1001' },
+        'MIF2026-1002-CONTI': { name: 'Giuseppe Conti', email: 'giuseppe.conti@example.com', ticket: 'VIP', orderId: '1002' },
+        'MIF2026-1003-DELUCA': { name: 'Francesca DeLuca', email: 'francesca.deluca@example.com', ticket: 'General Admission', orderId: '1003' },
+        'MIF2026-1004-BIANCHI': { name: 'Antonio Bianchi', email: 'antonio.bianchi@example.com', ticket: 'VIP', orderId: '1004' },
+        'MIF2026-1005-MARCHETTI': { name: 'Sofia Marchetti', email: 'sofia.marchetti@example.com', ticket: 'Family Pass', orderId: '1005' },
+        'TEST': { name: 'Test Guest', email: 'test@example.com', ticket: 'Staff', orderId: '0000' },
+    };
+    Object.assign(participants, demo);
+    console.log('[api] Loaded demo data');
+}
+
+// ============================================
+// GOOGLE SHEET WRITE
+// ============================================
+
+async function writeToSheet(participant, code) {
+    var payload = {
+        name: participant.name,
+        email: participant.email,
+        ticket: participant.ticket,
+        orderId: participant.orderId,
+        qrCode: code,
+        checkedInAt: new Date().toISOString(),
+    };
+
+    if (!CONFIG.SHEET_API_URL) return;
+
+    if (!navigator.onLine) {
+        enqueueWrite(payload);
+        return;
+    }
+
+    try {
+        await fetch(CONFIG.SHEET_API_URL, {
+            method: 'POST',
+            body: JSON.stringify(payload),
+            mode: 'no-cors',
+        });
+        console.log('[api] Sheet write sent: ' + payload.name);
+    } catch (e) {
+        console.warn('[api] Sheet write failed:', e.message);
+        enqueueWrite(payload);
+    }
+}
+
+function enqueueWrite(payload) {
+    var queue = getWriteQueue();
+    if (queue.length >= MAX_QUEUE_SIZE) { queue.shift(); }
+    queue.push(payload);
+    try { localStorage.setItem(WRITE_QUEUE_KEY, JSON.stringify(queue)); } catch(e) {}
+    console.log('[api] Queued write for ' + payload.name);
+}
+
+function getWriteQueue() {
+    try { return JSON.parse(localStorage.getItem(WRITE_QUEUE_KEY)) || []; } catch(e) { return []; }
+}
+
+async function flushWriteQueue() {
+    var queue = getWriteQueue();
+    if (queue.length === 0) return;
+    var remaining = [];
+    for (var i = 0; i < queue.length; i++) {
+        try {
+            await fetch(CONFIG.SHEET_API_URL, { method: 'POST', body: JSON.stringify(queue[i]), mode: 'no-cors' });
+        } catch(e) {
+            remaining.push(queue[i]);
+        }
+    }
+    try { localStorage.setItem(WRITE_QUEUE_KEY, JSON.stringify(remaining)); } catch(e) {}
+}
+
+window.addEventListener('online', function() { flushWriteQueue(); });
+
+// ============================================
+// SCANNER INPUT
+// ============================================
+
+// No hidden input or focus management needed —
+// scanner input captured via document-level keydown above
+
+// ============================================
+// CHECK-IN FLOW
+// ============================================
+
+async function handleScan(code) {
+    if (isProcessing) return;
+    isProcessing = true;
+
+    console.log('[scan] Processing:', code);
+
+    scanPrompt.style.display = 'none';
+    loadingEl.classList.add('loading--active');
+
+    await new Promise(function(r) { setTimeout(r, 400); });
+
+    loadingEl.classList.remove('loading--active');
+
+    var participant = participants[code];
+
+    if (!participant) {
+        showResult('error', 'Not Found', 'QR code not recognized', 'Please see a volunteer for help');
+        return;
+    }
+
+    if (checkedIn.has(code)) {
+        showResult('already', participant.name, 'Already checked in', participant.ticket);
+        return;
+    }
+
+    checkedIn.add(code);
+    saveCheckedIn();
+    updateStats();
+    writeToSheet(participant, code);
+    showResult('success', 'Welcome, ' + participant.name + '!', "You're checked in \u2014 enjoy the festival!", participant.ticket);
+}
+
+// ============================================
+// UI
+// ============================================
+
+function showResult(type, name, message, detail) {
+    resultOverlay.className = 'result-overlay result-overlay--active result-overlay--' + type;
+    var icons = { success: '\uD83C\uDF89', already: '\u26A0\uFE0F', error: '\u274C' };
+    resultIcon.textContent = icons[type] || '\u2753';
+    resultName.textContent = name;
+    resultMessage.textContent = message;
+    resultTime.textContent = detail || '';
+
+    if (resultTimeout) clearTimeout(resultTimeout);
+    resultTimeout = setTimeout(dismissResult, CONFIG.RESULT_DISPLAY_TIME);
+}
+
+function dismissResult() {
+    resultOverlay.classList.remove('result-overlay--active');
+    scanPrompt.style.display = '';
+    isProcessing = false;
+}
+
+function updateStats() {
+    checkedInCount.textContent = checkedIn.size;
+    totalCount.textContent = Object.keys(participants).length;
+}
+
+function updateConnection() {
+    var online = navigator.onLine;
+    connectionDot.className = 'stats-bar__dot ' + (online ? 'stats-bar__dot--online' : 'stats-bar__dot--offline');
+    connectionStatus.textContent = online ? 'Connected' : 'Offline';
+}
+
+function saveCheckedIn() {
+    try { localStorage.setItem(CHECKED_IN_KEY, JSON.stringify([].concat(Array.from(checkedIn)))); } catch(e) {}
+}
+
+function restoreCheckedIn() {
+    var saved = localStorage.getItem(CHECKED_IN_KEY);
+    if (!saved) return;
+    try {
+        var arr = JSON.parse(saved);
+        if (Array.isArray(arr)) checkedIn = new Set(arr);
+    } catch(e) {}
+}
+
+// ============================================
+// ADMIN RESET — 5 rapid taps on logo
+// ============================================
+
+(function() {
+    var logo = document.getElementById('adminLogo');
+    if (!logo) return;
+    var tapCount = 0;
+    var tapTimer = null;
+
+    logo.addEventListener('click', function(e) {
+        e.stopPropagation();
+        tapCount++;
+        if (tapCount === 1) {
+            tapTimer = setTimeout(function() { tapCount = 0; }, 2000);
+        }
+        if (tapCount >= 5) {
+            clearTimeout(tapTimer);
+            tapCount = 0;
+            checkedIn.clear();
+            localStorage.removeItem('checkedIn');
+            localStorage.removeItem('writeQueue');
+            updateStats();
+            showResult('success', 'Admin Reset', 'All check-in data has been cleared', 'Ready for a fresh start');
+            console.log('[admin] Reset performed');
+        }
+    });
+})();
+
+// ============================================
+// INIT
+// ============================================
+
+window.addEventListener('load', async function() {
+    restoreCheckedIn();
+    try { await loadParticipants(); } catch(e) { console.error('[app] Load failed:', e); }
+    updateStats();
+    updateConnection();
+    setInterval(updateConnection, 5000);
+    console.log('[app] Kiosk ready. Participants:', Object.keys(participants).length);
+});
+
+window.addEventListener('online', updateConnection);
+window.addEventListener('offline', updateConnection);
+
+// ============================================
+// PWA — Service Worker Registration
+// ============================================
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').then(function(reg) {
+        console.log('[pwa] Service worker registered, scope:', reg.scope);
+    }).catch(function(err) {
+        console.warn('[pwa] Service worker registration failed:', err);
+    });
+}
+</script>
+</body>
+</html>
