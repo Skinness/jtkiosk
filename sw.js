@@ -1,11 +1,11 @@
 // Service Worker — caches all assets for full offline operation
 var CACHE_NAME = 'mif-checkin-v1';
 var ASSETS = [
-  '/jtkoisk/',
-  '/jtkoisk/index.html',
-  '/jtkoisk/fest.png',
-  '/jtkoisk/luigi.avif',
-  '/jtkoisk/manifest.json'
+  '/jtkiosk/',
+  '/jtkiosk/index.html',
+  '/jtkiosk/fest.png',
+  '/jtkiosk/luigi.avif',
+  '/jtkiosk/manifest.json'
 ];
 
 // Install — cache all assets
@@ -53,7 +53,7 @@ self.addEventListener('fetch', function(e) {
       });
     }).catch(function() {
       // Offline and not cached — return the main page
-      return caches.match('/jtkoisk/index.html');
+      return caches.match('/jtkiosk/index.html');
     })
   );
 });
