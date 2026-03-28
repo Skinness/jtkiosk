@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="color-scheme" content="dark">
+  <title>Memphis Italian Festival — Check-In</title>
+  <style>
+/* ============================================
+ * Memphis Italian Festival — Kiosk Check-In
+ * styles.css
+ *
+ * Designed for Samsung Tab A9+ (11", 1920x1200)
+ * in Chrome fullscreen kiosk mode.
+ * ============================================ */
+
+/* --- Theme tokens --- */
+:root {
+  --color-green: #009246;
+  --color-green-dark: #006d34;
+  --color-white: #ffffff;
+  --color-red: #CE2B37;
+  --color-red-dark: #a11e28;
+  --color-amber: #d4a017;
+  --color-amber-dark: #a67c00;
+  --color-bg: #1a1a2e;
+  --color-bg-light: #22223a;
+  --color-text: #f0f0f0;
+  --color-text-muted: #9e9eb8;
+  --color-text-dim: #8888a4;
+  --color-surface: rgba(255, 255, 255, 0.05);
+
+  /* Overlay gradients */
+  --gradient-success: linear-gradient(145deg, #064a1a 0%, #0d7a30 40%, #0a5e24 100%);
+  --gradient-error: linear-gradient(145deg, #4a0610 0%, #7a0d1a 40%, #5e0a14 100%);
+  --gradient-already: linear-gradient(145deg, #4a3a06 0%, #7a620d 40%, #5e4c0a 100%);
+
+  /* Typography */
+  --font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 2.5rem;
+  --font-size-4xl: 3rem;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  /* Motion */
+  --duration-fast: 200ms;
+  --duration-normal: 350ms;
+  --duration-slow: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* Layout */
+  --flag-height: 6px;
+  --stats-height: 48px;
+}
+
+
+/* --- Reset --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--color-bg);
+  color: var(--color-text);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+
+/* ============================================
+ * FLAG STRIPE
+ * Tricolor band across the top of the viewport
+ * ============================================ */
+.flag-stripe {
+  width: 100%;
+  height: var(--flag-height);
+  display: flex;
+  flex-shrink: 0;
+}
+
+.flag-stripe__band--green {
+  flex: 1;
+  background: var(--color-green);
+}
+
+.flag-stripe__band--white {
+  flex: 1;
+  background: var(--color-white);
+}
+
+.flag-stripe__band--red {
+  flex: 1;
+  background: var(--color-red);
+}
+
+
+/* ============================================
+ * HEADER
+ * Logo + title cluster
+ * ============================================ */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-xl) var(--space-lg) var(--space-md);
+  flex-shrink: 0;
+}
+
+.header__logo {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: var(--space-md);
+  /* Crisp rendering for the circular logo */
+  image-rendering: auto;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.08),
+    0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.header__title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: center;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.header__subtitle {
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+
+/* ============================================
+ * CONTENT
+ * Central area — scan prompt or loading state
+ * ============================================ */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--space-lg);
+  min-height: 0;
+}
+
+
+/* --- Scan prompt (idle state) --- */
+.scan-prompt {
+  text-align: center;
+  animation: scan-prompt-pulse 2.8s var(--ease-in-out) infinite;
+}
+
+.scan-prompt__icon {
+  font-size: 4.5rem;
+  margin-bottom: var(--space-lg);
+  line-height: 1;
+  /* Prevent emoji from looking blurry */
+  filter: drop-shadow(0 2px 12px rgba(0, 146, 70, 0.25));
+}
+
+.scan-prompt__text {
+  font-size: var(--font-size-2xl);
+  font-weight: 500;
+  color: var(--color-text);
+  letter-spacing: 0.02em;
+}
+
+.scan-prompt__subtext {
+  font-size: var(--font-size-base);
+  color: var(--color-text-dim);
+  margin-top: var(--space-sm);
+}
+
+@keyframes scan-prompt-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.985); }
+}
+
+
+/* --- Hidden scanner input --- */
+.scan-input {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* --- Loading state --- */
+.loading {
+  display: none;
+  text-align: center;
+}
+
+.loading--active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading__spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--color-green);
+  border-radius: 50%;
+  animation: loading-spin 0.75s linear infinite;
+  margin-bottom: var(--space-md);
+}
+
+.loading__text {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+@keyframes loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ============================================
+ * RESULT OVERLAY
+ * Fullscreen feedback after a scan
+ * ============================================ */
+.result-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: var(--space-2xl);
+  /* Hidden by default — no display:none so we can animate */
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.04);
+  transition:
+    opacity var(--duration-normal) var(--ease-out),
+    visibility var(--duration-normal),
+    transform var(--duration-normal) var(--ease-out);
+}
+
+.result-overlay--active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+/* State variants */
+.result-overlay--success {
+  background: var(--gradient-success);
+}
+
+.result-overlay--error {
+  background: var(--gradient-error);
+}
+
+.result-overlay--already {
+  background: var(--gradient-already);
+}
+
+/* Result icon — large SVG or emoji glyph */
+.result-overlay__icon {
+  font-size: 6rem;
+  line-height: 1;
+  margin-bottom: var(--space-xl);
+  animation: result-icon-pop var(--duration-slow) var(--ease-out) both;
+}
+
+@keyframes result-icon-pop {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.result-overlay__name {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: var(--space-sm);
+  letter-spacing: 0.01em;
+  animation: result-text-slide var(--duration-normal) var(--ease-out) 100ms both;
+}
+
+.result-overlay__message {
+  font-size: var(--font-size-xl);
+  font-weight: 400;
+  text-align: center;
+  opacity: 0.9;
+  animation: result-text-slide var(--duration-normal) var(--ease-out) 200ms both;
+}
+
+.result-overlay__time {
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.45);
+  margin-top: var(--space-xl);
+  animation: result-text-slide var(--duration-normal) var(--ease-out) 300ms both;
+}
+
+@keyframes result-text-slide {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+
+/* ============================================
+ * STATS BAR
+ * Persistent bottom strip — connection + counts
+ * ============================================ */
+.stats-bar {
+  width: 100%;
+  height: var(--stats-height);
+  padding: 0 var(--space-lg);
+  background: var(--color-surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-dim);
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.stats-bar__connection {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.stats-bar__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background var(--duration-fast);
+}
+
+.stats-bar__dot--online {
+  background: var(--color-green);
+  box-shadow: 0 0 6px rgba(0, 146, 70, 0.5);
+}
+
+.stats-bar__dot--offline {
+  background: var(--color-red);
+  box-shadow: 0 0 6px rgba(206, 43, 55, 0.5);
+}
+
+.stats-bar__counts {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.stats-bar__checked-in {
+  color: var(--color-green);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-bar__total {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================
+ * MASCOT
+ * Luigi — decorative background accent
+ * ============================================ */
+.mascot {
+  position: fixed;
+  bottom: calc(var(--stats-height) + var(--space-md));
+  right: var(--space-lg);
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 1;
+  filter: grayscale(0.2);
+}
+
+
+/* ============================================
+ * PORTRAIT ORIENTATION
+ * Adjust layout when tablet is held upright
+ * ============================================ */
+@media (orientation: portrait) {
+  .header__logo {
+    width: 120px;
+    height: 120px;
+  }
+
+  .header__title {
+    font-size: var(--font-size-lg);
+  }
+
+  .scan-prompt__icon {
+    font-size: 3.5rem;
+  }
+
+  .scan-prompt__text {
+    font-size: var(--font-size-xl);
+  }
+
+  .result-overlay__icon {
+    font-size: 5rem;
+  }
+
+  .result-overlay__name {
+    font-size: var(--font-size-2xl);
+  }
+
+  .result-overlay__message {
+    font-size: var(--font-size-lg);
+  }
+
+  .mascot {
+    width: 72px;
+  }
+}
+
+
+/* ============================================
+ * SMALL HEIGHT
+ * When viewport is short, compress spacing
+ * ============================================ */
+@media (max-height: 600px) {
+  .header {
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+  }
+
+  .header__logo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .scan-prompt__icon {
+    font-size: 3rem;
+    margin-bottom: var(--space-md);
+  }
+
+  .result-overlay__icon {
+    font-size: 4rem;
+  }
+
+  .result-overlay__name {
+    font-size: var(--font-size-xl);
+  }
+}
+
+
+/* ============================================
+ * FOCUS INDICATOR
+ * Accessibility — visible focus ring when
+ * tabbing through controls (WCAG 2.1 AA)
+ * ============================================ */
+:focus-visible {
+  outline: 3px solid var(--color-green);
+  outline-offset: 2px;
+}
+
+/* The hidden scan input does not need a visible focus ring */
+.scan-input:focus {
+  outline: none;
+}
+
+
+/* ============================================
+ * REDUCED MOTION
+ * Respect user/OS preference
+ * ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .scan-prompt {
+    animation: none;
+  }
+
+  .result-overlay {
+    transition: opacity var(--duration-fast);
+    transform: none;
+  }
+
+  .result-overlay--active {
+    transform: none;
+  }
+
+  .result-overlay__icon {
+    animation: none;
+  }
+
+  .result-overlay__name,
+  .result-overlay__message,
+  .result-overlay__time {
+    animation: none;
+  }
+
+  .loading__spinner {
+    animation-duration: 1.5s;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <!-- Italian tricolor stripe -->
+  <div class="flag-stripe" role="presentation">
+    <div class="flag-stripe__band--green"></div>
+    <div class="flag-stripe__band--white"></div>
+    <div class="flag-stripe__band--red"></div>
+  </div>
+
+  <!-- Branding header -->
+  <header class="header">
+    <img
+      src="fest.png"
+      alt="Memphis Italian Festival logo"
+      class="header__logo"
+      width="140"
+      height="140"
+    >
+    <h1 class="header__title">Memphis Italian Festival</h1>
+    <p class="header__subtitle">Guest Check-In</p>
+  </header>
+
+  <!-- Central content — switches between idle prompt and loading -->
+  <main class="content">
+
+    <!-- Idle: waiting for a scan -->
+    <div class="scan-prompt" id="scanPrompt">
+      <div class="scan-prompt__icon" aria-hidden="true">📱</div>
+      <p class="scan-prompt__text">Scan Your QR Code</p>
+      <p class="scan-prompt__subtext">Hold your ticket up to the scanner</p>
+    </div>
+
+    <!-- Loading: scan is being processed -->
+    <div class="loading" id="loading" aria-live="polite">
+      <div class="loading__spinner" aria-hidden="true"></div>
+      <p class="loading__text">Looking you up&hellip;</p>
+    </div>
+
+  </main>
+
+  <!-- Hidden input — captures HID scanner keystrokes -->
+  <input
+    type="text"
+    class="scan-input"
+    id="scanInput"
+    autocomplete="off"
+    aria-label="Scanner input"
+    autofocus
+  >
+
+  <!-- Result overlay — shown after each scan -->
+  <div
+    class="result-overlay"
+    id="resultOverlay"
+    role="status"
+    aria-live="assertive"
+  >
+    <div class="result-overlay__icon" id="resultIcon" aria-hidden="true"></div>
+    <p class="result-overlay__name" id="resultName"></p>
+    <p class="result-overlay__message" id="resultMessage"></p>
+    <p class="result-overlay__time" id="resultTime"></p>
+  </div>
+
+  <!-- Stats bar — connection status and check-in count -->
+  <footer class="stats-bar">
+    <div class="stats-bar__connection">
+      <span class="stats-bar__dot" id="connectionDot" aria-hidden="true"></span>
+      <span id="connectionStatus">Checking&hellip;</span>
+    </div>
+    <div class="stats-bar__counts">
+      Checked in:
+      <span class="stats-bar__checked-in" id="checkedInCount">0</span>
+      /
+      <span class="stats-bar__total" id="totalCount">0</span>
+    </div>
+  </footer>
+
+  <!-- Mascot — purely decorative -->
+  <img
+    src="luigi.avif"
+    alt=""
+    class="mascot"
+    role="presentation"
+    loading="lazy"
+  >
+
+  <script>
+// api.js — Eventbrite & Google Sheet Integration
+// Memphis Italian Festival Kiosk Check-In App
+// All external API communication lives here, isolated from UI logic.
+//
+// Implicit dependencies (globals declared in app.js):
+//   - CONFIG       — event-specific settings (API URLs, tokens, timings)
+//   - participants  — shared participant map, keyed by QR/barcode value
+// This is safe because all functions here are only called after the
+// window 'load' event, at which point app.js has already executed and
+// both globals are fully initialized.
+
+'use strict';
+
+// ============================================
+// EVENTBRITE — Load Participant Data
+// ============================================
+
+/**
+ * Fetches participant list, preferring cache for offline-first behavior.
+ * Returns participant count after population.
+ */
+async function loadParticipants() {
+    const cacheKey = 'participants';
+
+    // Restore from localStorage first — the tablet may have no network at boot
+    const cached = localStorage.getItem(cacheKey);
+    if (cached) {
+        try {
+            const parsed = JSON.parse(cached);
+            if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                Object.assign(participants, parsed);
+                console.log(`[api] Restored ${Object.keys(parsed).length} participants from cache`);
+            } else {
+                console.warn('[api] Cached participant data has unexpected shape, ignoring');
+                localStorage.removeItem(cacheKey);
+            }
+        } catch (e) {
+            console.error('[api] Cache parse error, clearing bad data:', e);
+            localStorage.removeItem(cacheKey);
+        }
+    }
+
+    // If Eventbrite API is configured, attempt a fresh pull
+    if (CONFIG.EVENTBRITE_API_URL) {
+        try {
+            const headers = CONFIG.EVENTBRITE_TOKEN
+                ? { 'Authorization': `Bearer ${CONFIG.EVENTBRITE_TOKEN}` }
+                : {};
+            const resp = await fetch(CONFIG.EVENTBRITE_API_URL, { headers });
+
+            if (!resp.ok) {
+                throw new Error(`HTTP ${resp.status}: ${resp.statusText}`);
+            }
+
+            const data = await resp.json();
+            parseEventbriteResponse(data);
+        } catch (e) {
+            console.warn('[api] Eventbrite fetch failed, using cache:', e.message);
+        }
+    }
+
+    // Fall back to demo data when there's nothing else (dev/testing)
+    if (Object.keys(participants).length === 0) {
+        loadDemoData();
+    }
+
+    return Object.keys(participants).length;
+}
+
+/**
+ * Normalizes Eventbrite API response into our participants map.
+ * Handles both paginated /attendees wrapper and flat array formats.
+ */
+function parseEventbriteResponse(data) {
+    const attendees = data.attendees || data;
+
+    if (!Array.isArray(attendees)) {
+        console.warn('[api] Unexpected Eventbrite response shape — expected array');
+        return;
+    }
+
+    attendees.forEach(a => {
+        // Eventbrite uses barcode as the scannable ID
+        const id = a.barcode || a.id || a.order_id;
+        if (!id) return;
+
+        participants[id] = {
+            name: a.name || `${a.first_name || ''} ${a.last_name || ''}`.trim(),
+            email: a.email || a.profile?.email || '',
+            ticket: a.ticket_class_name || a.ticket_type || 'General Admission',
+            orderId: a.order_id || a.id,
+        };
+    });
+
+    try {
+        localStorage.setItem('participants', JSON.stringify(participants));
+    } catch (e) {
+        console.error('[api] Failed to cache participants (storage full?):', e);
+    }
+    console.log(`[api] Loaded ${attendees.length} attendees from Eventbrite`);
+}
+
+function loadDemoData() {
+    const demo = {
+        'DEMO-001': { name: 'Mario Rossi', email: 'mario@example.com', ticket: 'VIP', orderId: '1001' },
+        'DEMO-002': { name: 'Sofia Bianchi', email: 'sofia@example.com', ticket: 'General Admission', orderId: '1002' },
+        'DEMO-003': { name: 'Giuseppe Verdi', email: 'giuseppe@example.com', ticket: 'General Admission', orderId: '1003' },
+        'DEMO-004': { name: 'Lucia Esposito', email: 'lucia@example.com', ticket: 'VIP', orderId: '1004' },
+        'DEMO-005': { name: 'Antonio Ferrara', email: 'antonio@example.com', ticket: 'Family Pass', orderId: '1005' },
+        'TEST': { name: 'Test Guest', email: 'test@example.com', ticket: 'Staff', orderId: '0000' },
+    };
+    Object.assign(participants, demo);
+    console.log('[api] Loaded demo data — configure EVENTBRITE_API_URL for real participants');
+}
+
+
+// ============================================
+// GOOGLE SHEET — Write Check-In Records
+// ============================================
+
+const WRITE_QUEUE_KEY = 'writeQueue';
+const MAX_RETRIES = 3;
+
+/**
+ * Posts a check-in record to the Google Sheet.
+ * If offline or API fails, queues the write for later.
+ */
+async function writeToSheet(participant, code) {
+    const payload = {
+        name: participant.name,
+        email: participant.email,
+        ticket: participant.ticket,
+        orderId: participant.orderId,
+        qrCode: code,
+        checkedInAt: new Date().toISOString(),
+    };
+
+    if (!CONFIG.SHEET_API_URL) {
+        console.log('[api] Sheet API not configured, skipping write');
+        return;
+    }
+
+    if (!navigator.onLine) {
+        enqueueWrite(payload);
+        return;
+    }
+
+    const success = await postWithRetry(payload);
+    if (!success) {
+        enqueueWrite(payload);
+    }
+}
+
+/**
+ * POST with exponential backoff. Returns true on success.
+ * Delays: ~500ms, ~1000ms, ~2000ms between attempts.
+ */
+async function postWithRetry(payload) {
+    for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
+        try {
+            const resp = await fetch(CONFIG.SHEET_API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            });
+
+            if (resp.ok) {
+                console.log(`[api] Sheet write OK: ${payload.name}`);
+                return true;
+            }
+
+            console.warn(`[api] Sheet write HTTP ${resp.status} (attempt ${attempt + 1}/${MAX_RETRIES})`);
+        } catch (e) {
+            console.warn(`[api] Sheet write error (attempt ${attempt + 1}/${MAX_RETRIES}):`, e.message);
+        }
+
+        // Exponential backoff before next attempt
+        if (attempt < MAX_RETRIES - 1) {
+            await sleep(500 * Math.pow(2, attempt));
+        }
+    }
+
+    console.error(`[api] Sheet write failed after ${MAX_RETRIES} attempts: ${payload.name}`);
+    return false;
+}
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+
+// ============================================
+// OFFLINE WRITE QUEUE
+// ============================================
+
+function enqueueWrite(payload) {
+    const queue = getWriteQueue();
+    queue.push(payload);
+    try {
+        localStorage.setItem(WRITE_QUEUE_KEY, JSON.stringify(queue));
+    } catch (e) {
+        console.error('[api] Failed to persist write queue (storage full?):', e);
+    }
+    console.log(`[api] Queued write for ${payload.name} (${queue.length} pending)`);
+}
+
+function getWriteQueue() {
+    try {
+        return JSON.parse(localStorage.getItem(WRITE_QUEUE_KEY)) || [];
+    } catch {
+        return [];
+    }
+}
+
+/**
+ * Drains the offline queue when connectivity returns.
+ * Processes sequentially to avoid hammering the endpoint.
+ */
+async function flushWriteQueue() {
+    const queue = getWriteQueue();
+    if (queue.length === 0) return;
+
+    console.log(`[api] Flushing ${queue.length} queued writes...`);
+    const remaining = [];
+
+    for (const payload of queue) {
+        const ok = await postWithRetry(payload);
+        if (!ok) {
+            remaining.push(payload);
+        }
+    }
+
+    try {
+        localStorage.setItem(WRITE_QUEUE_KEY, JSON.stringify(remaining));
+    } catch (e) {
+        console.error('[api] Failed to persist remaining queue (storage full?):', e);
+    }
+
+    if (remaining.length > 0) {
+        console.warn(`[api] ${remaining.length} writes still pending after flush`);
+    } else {
+        console.log('[api] Write queue fully flushed');
+    }
+}
+
+
+// ============================================
+// CONNECTION MONITORING
+// ============================================
+
+function isOnline() {
+    return navigator.onLine;
+}
+
+// Flush queued writes when we come back online
+window.addEventListener('online', () => {
+    console.log('[api] Connection restored, flushing queue...');
+    flushWriteQueue();
+});
+  </script>
+
+  <script>
+// app.js — Core Check-In Logic & Scanner Handler
+// Memphis Italian Festival Kiosk Check-In App
+// Depends on: api.js (loaded above in previous script block)
+
+'use strict';
+
+// ============================================
+// CONFIG — Update these for your event
+// ============================================
+const CONFIG = {
+    SHEET_API_URL: '',           // Google Sheet webhook URL
+    EVENTBRITE_API_URL: '',      // Eventbrite attendees endpoint
+    EVENTBRITE_TOKEN: '',        // Eventbrite OAuth token
+    RESULT_DISPLAY_TIME: 4000,   // How long result overlay stays visible (ms)
+    SCANNER_SUBMIT_KEY: 'Enter', // HID scanner sends this after barcode data
+};
+
+// ============================================
+// STATE
+// ============================================
+let participants = {};           // Keyed by QR code / barcode value
+let checkedIn = new Set();       // Codes that have been checked in this session
+let lastScanTime = 0;            // Timestamp of last processed scan (debounce)
+let resultTimeout = null;        // Handle for auto-dismiss timer
+let isProcessing = false;        // Lock to prevent concurrent scan handling
+
+const SCAN_DEBOUNCE_MS = 1000;   // Ignore duplicate scans within this window
+const CHECKED_IN_KEY = 'checkedIn';
+
+// ============================================
+// DOM REFERENCES
+// ============================================
+const scanInput = document.getElementById('scanInput');
+const scanPrompt = document.getElementById('scanPrompt');
+const loadingEl = document.getElementById('loading');
+const resultOverlay = document.getElementById('resultOverlay');
+const resultIcon = document.getElementById('resultIcon');
+const resultName = document.getElementById('resultName');
+const resultMessage = document.getElementById('resultMessage');
+const resultTime = document.getElementById('resultTime');
+const connectionDot = document.getElementById('connectionDot');
+const connectionStatus = document.getElementById('connectionStatus');
+const checkedInCount = document.getElementById('checkedInCount');
+const totalCount = document.getElementById('totalCount');
+
+
+// ============================================
+// SCANNER INPUT HANDLING
+// ============================================
+
+/**
+ * Keep focus on the hidden input at all times.
+ * The USB HID scanner types into whatever has focus — if focus drifts,
+ * keystrokes are lost. Belt-and-suspenders: interval + event listeners.
+ */
+function ensureFocus() {
+    if (document.activeElement !== scanInput) {
+        scanInput.focus();
+    }
+}
+
+document.addEventListener('click', ensureFocus);
+document.addEventListener('touchstart', ensureFocus);
+setInterval(ensureFocus, 1000);
+
+scanInput.addEventListener('keydown', (e) => {
+    if (e.key !== CONFIG.SCANNER_SUBMIT_KEY) return;
+    e.preventDefault();
+
+    const code = scanInput.value.trim();
+    scanInput.value = '';
+
+    if (code.length === 0) return;
+
+    // Guard against garbled / malicious input from scanner
+    if (code.length > 200) {
+        console.warn('[scan] Ignoring oversized input:', code.length, 'chars');
+        return;
+    }
+
+    // Debounce rapid scans — scanners sometimes fire twice
+    const now = Date.now();
+    if (now - lastScanTime < SCAN_DEBOUNCE_MS) {
+        console.log('[scan] Debounced duplicate scan:', code);
+        return;
+    }
+    lastScanTime = now;
+
+    handleScan(code);
+});
+
+
+// ============================================
+// CHECK-IN FLOW
+// ============================================
+
+async function handleScan(code) {
+    if (isProcessing) {
+        console.log('[scan] Ignored — already processing a scan');
+        return;
+    }
+    isProcessing = true;
+
+    console.log('[scan] Processing:', code);
+
+    // Transition to loading state
+    scanPrompt.style.display = 'none';
+    loadingEl.classList.add('loading--active');
+
+    // Brief pause so the user sees the loading spinner (feels responsive)
+    await new Promise(r => setTimeout(r, 400));
+
+    loadingEl.classList.remove('loading--active');
+
+    // --- Lookup ---
+    const participant = participants[code];
+
+    if (!participant) {
+        showResult('error', 'Not Found', 'QR code not recognized', `Code: ${code}`);
+        return;
+    }
+
+    if (checkedIn.has(code)) {
+        showResult('already', participant.name, 'Already checked in', participant.ticket);
+        return;
+    }
+
+    // --- Success: record the check-in ---
+    checkedIn.add(code);
+    saveCheckedIn();
+    updateStats();
+
+    // Fire-and-forget: don't block the UI on the sheet write
+    writeToSheet(participant, code);
+
+    showResult('success', participant.name, "Welcome! You're checked in.", participant.ticket);
+}
+
+
+// ============================================
+// UI — Result Overlay
+// ============================================
+
+function showResult(type, name, message, detail) {
+    // Set overlay style based on result type
+    resultOverlay.className = `result-overlay result-overlay--active result-overlay--${type}`;
+
+    const icons = { success: '\u2705', already: '\u26A0\uFE0F', error: '\u274C' };
+    resultIcon.textContent = icons[type] || '\u2753';
+    resultName.textContent = name;
+    resultMessage.textContent = message;
+    resultTime.textContent = detail || '';
+
+    // Clear any pending auto-dismiss
+    if (resultTimeout) {
+        clearTimeout(resultTimeout);
+    }
+
+    resultTimeout = setTimeout(dismissResult, CONFIG.RESULT_DISPLAY_TIME);
+}
+
+function dismissResult() {
+    resultOverlay.classList.remove('result-overlay--active');
+    scanPrompt.style.display = '';
+    isProcessing = false;
+    ensureFocus();
+}
+
+
+// ============================================
+// UI — Stats & Connection
+// ============================================
+
+function updateStats() {
+    checkedInCount.textContent = checkedIn.size;
+    totalCount.textContent = Object.keys(participants).length;
+}
+
+function updateConnection() {
+    const online = navigator.onLine;
+    connectionDot.className = `stats-bar__dot ${online ? 'stats-bar__dot--online' : 'stats-bar__dot--offline'}`;
+    connectionStatus.textContent = online ? 'Connected' : 'Offline';
+}
+
+
+// ============================================
+// PERSISTENCE
+// ============================================
+
+function saveCheckedIn() {
+    try {
+        localStorage.setItem(CHECKED_IN_KEY, JSON.stringify([...checkedIn]));
+    } catch (e) {
+        console.error('[state] Failed to save check-in state (storage full?):', e);
+    }
+}
+
+function restoreCheckedIn() {
+    const saved = localStorage.getItem(CHECKED_IN_KEY);
+    if (!saved) return;
+
+    try {
+        const arr = JSON.parse(saved);
+        if (Array.isArray(arr)) {
+            checkedIn = new Set(arr);
+        }
+    } catch (e) {
+        console.error('[state] Failed to restore check-in state:', e);
+    }
+}
+
+
+// ============================================
+// INIT
+// ============================================
+
+window.addEventListener('load', async () => {
+    restoreCheckedIn();
+    try {
+        await loadParticipants();
+    } catch (e) {
+        console.error('[app] Failed to load participants:', e);
+    }
+    updateStats();
+    updateConnection();
+
+    // Poll connection status — wired Ethernet can be flaky with USB-C hubs
+    setInterval(updateConnection, 5000);
+
+    ensureFocus();
+    console.log('[app] Kiosk ready. Waiting for scans...');
+});
+
+window.addEventListener('online', updateConnection);
+window.addEventListener('offline', updateConnection);
+  </script>
+</body>
+</html>

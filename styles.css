@@ -1,0 +1,544 @@
+/* ============================================
+ * Memphis Italian Festival — Kiosk Check-In
+ * styles.css
+ *
+ * Designed for Samsung Tab A9+ (11", 1920x1200)
+ * in Chrome fullscreen kiosk mode.
+ * ============================================ */
+
+/* --- Theme tokens --- */
+:root {
+  --color-green: #009246;
+  --color-green-dark: #006d34;
+  --color-white: #ffffff;
+  --color-red: #CE2B37;
+  --color-red-dark: #a11e28;
+  --color-amber: #d4a017;
+  --color-amber-dark: #a67c00;
+  --color-bg: #1a1a2e;
+  --color-bg-light: #22223a;
+  --color-text: #f0f0f0;
+  --color-text-muted: #9e9eb8;
+  --color-text-dim: #9a9ab8;
+  --color-surface: rgba(255, 255, 255, 0.05);
+
+  /* Overlay gradients */
+  --gradient-success: linear-gradient(145deg, #064a1a 0%, #0d7a30 40%, #0a5e24 100%);
+  --gradient-error: linear-gradient(145deg, #4a0610 0%, #7a0d1a 40%, #5e0a14 100%);
+  --gradient-already: linear-gradient(145deg, #4a3a06 0%, #7a620d 40%, #5e4c0a 100%);
+
+  /* Typography */
+  --font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+  --font-size-xs: 1rem;
+  --font-size-sm: 1.25rem;
+  --font-size-base: 1.5rem;
+  --font-size-lg: 1.875rem;
+  --font-size-xl: 2.25rem;
+  --font-size-2xl: 3rem;
+  --font-size-3xl: 4rem;
+  --font-size-4xl: 5rem;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+
+  /* Motion */
+  --duration-fast: 200ms;
+  --duration-normal: 350ms;
+  --duration-slow: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* Layout */
+  --flag-height: 6px;
+  --stats-height: 48px;
+}
+
+
+/* --- Reset --- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-family);
+  background: var(--color-bg);
+  color: var(--color-text);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+
+/* ============================================
+ * FLAG STRIPE
+ * Tricolor band across the top of the viewport
+ * ============================================ */
+.flag-stripe {
+  width: 100%;
+  height: var(--flag-height);
+  display: flex;
+  flex-shrink: 0;
+}
+
+.flag-stripe__band--green {
+  flex: 1;
+  background: var(--color-green);
+}
+
+.flag-stripe__band--white {
+  flex: 1;
+  background: var(--color-white);
+}
+
+.flag-stripe__band--red {
+  flex: 1;
+  background: var(--color-red);
+}
+
+
+/* ============================================
+ * HEADER
+ * Logo + title cluster
+ * ============================================ */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-xl) var(--space-lg) var(--space-md);
+  flex-shrink: 0;
+}
+
+.header__logo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: var(--space-md);
+  /* Crisp rendering for the circular logo */
+  image-rendering: auto;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.08),
+    0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+.header__title {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+  color: var(--color-text);
+  text-align: center;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.header__subtitle {
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  color: var(--color-text-muted);
+  margin-top: var(--space-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+
+/* ============================================
+ * CONTENT
+ * Central area — scan prompt or loading state
+ * ============================================ */
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: var(--space-lg);
+  min-height: 0;
+}
+
+
+/* --- Scan prompt (idle state) --- */
+.scan-prompt {
+  text-align: center;
+  animation: scan-prompt-pulse 2.8s var(--ease-in-out) infinite;
+  will-change: transform, opacity;
+}
+
+.scan-prompt__icon {
+  font-size: 6rem;
+  margin-bottom: var(--space-lg);
+  line-height: 1;
+  /* Prevent emoji from looking blurry */
+  filter: drop-shadow(0 2px 12px rgba(0, 146, 70, 0.25));
+}
+
+.scan-prompt__text {
+  font-size: var(--font-size-2xl);
+  font-weight: 500;
+  color: var(--color-text);
+  letter-spacing: 0.02em;
+}
+
+.scan-prompt__subtext {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+  margin-top: var(--space-sm);
+}
+
+@keyframes scan-prompt-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.78; transform: scale(0.985); }
+}
+
+
+/* --- Hidden scanner input --- */
+.scan-input {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+
+/* --- Loading state --- */
+.loading {
+  display: none;
+  text-align: center;
+}
+
+.loading--active {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.loading__spinner {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: var(--color-green);
+  border-radius: 50%;
+  animation: loading-spin 0.75s linear infinite;
+  margin-bottom: var(--space-md);
+}
+
+.loading__text {
+  font-size: var(--font-size-lg);
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+@keyframes loading-spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ============================================
+ * RESULT OVERLAY
+ * Fullscreen feedback after a scan
+ * ============================================ */
+.result-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: var(--space-2xl);
+  will-change: transform, opacity;
+  /* Hidden by default — no display:none so we can animate */
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.04);
+  transition:
+    opacity var(--duration-normal) var(--ease-out),
+    visibility var(--duration-normal),
+    transform var(--duration-normal) var(--ease-out);
+}
+
+.result-overlay--active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+/* State variants */
+.result-overlay--success {
+  background: var(--gradient-success);
+}
+
+.result-overlay--error {
+  background: var(--gradient-error);
+}
+
+.result-overlay--already {
+  background: var(--gradient-already);
+}
+
+/* Result icon — large SVG or emoji glyph */
+.result-overlay__icon {
+  font-size: 8rem;
+  line-height: 1;
+  margin-bottom: var(--space-xl);
+  animation: result-icon-pop var(--duration-slow) var(--ease-out) both;
+}
+
+@keyframes result-icon-pop {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.result-overlay__name {
+  font-size: var(--font-size-3xl);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: var(--space-sm);
+  letter-spacing: 0.01em;
+  animation: result-text-slide var(--duration-normal) var(--ease-out) 100ms both;
+}
+
+.result-overlay__message {
+  font-size: var(--font-size-xl);
+  font-weight: 400;
+  text-align: center;
+  opacity: 0.9;
+  animation: result-text-slide var(--duration-normal) var(--ease-out) 200ms both;
+}
+
+.result-overlay__time {
+  font-size: var(--font-size-sm);
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: var(--space-xl);
+  animation: result-text-slide var(--duration-normal) var(--ease-out) 300ms both;
+}
+
+@keyframes result-text-slide {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+
+/* ============================================
+ * STATS BAR
+ * Persistent bottom strip — connection + counts
+ * ============================================ */
+.stats-bar {
+  width: 100%;
+  height: var(--stats-height);
+  padding: 0 var(--space-lg);
+  background: var(--color-surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--font-size-sm);
+  color: var(--color-text-dim);
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.stats-bar__connection {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.stats-bar__dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  transition: background var(--duration-fast);
+}
+
+.stats-bar__dot--online {
+  background: var(--color-green);
+  box-shadow: 0 0 6px rgba(0, 146, 70, 0.5);
+}
+
+.stats-bar__dot--offline {
+  background: var(--color-red);
+  box-shadow: 0 0 6px rgba(206, 43, 55, 0.5);
+}
+
+.stats-bar__counts {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.stats-bar__checked-in {
+  color: var(--color-green);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-bar__total {
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================
+ * MASCOT
+ * Luigi — decorative background accent
+ * ============================================ */
+.mascot {
+  position: fixed;
+  bottom: calc(var(--stats-height) + var(--space-md));
+  right: var(--space-lg);
+  width: 100px;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 1;
+  filter: grayscale(0.2);
+}
+
+
+/* ============================================
+ * PORTRAIT ORIENTATION
+ * Adjust layout when tablet is held upright
+ * ============================================ */
+@media (orientation: portrait) {
+  .header__logo {
+    width: 120px;
+    height: 120px;
+  }
+
+  .header__title {
+    font-size: var(--font-size-lg);
+  }
+
+  .scan-prompt__icon {
+    font-size: 3.5rem;
+  }
+
+  .scan-prompt__text {
+    font-size: var(--font-size-xl);
+  }
+
+  .result-overlay__icon {
+    font-size: 5rem;
+  }
+
+  .result-overlay__name {
+    font-size: var(--font-size-2xl);
+  }
+
+  .result-overlay__message {
+    font-size: var(--font-size-lg);
+  }
+
+  .mascot {
+    width: 72px;
+  }
+}
+
+
+/* ============================================
+ * SMALL HEIGHT
+ * When viewport is short, compress spacing
+ * ============================================ */
+@media (max-height: 600px) {
+  .header {
+    padding: var(--space-md) var(--space-md) var(--space-sm);
+  }
+
+  .header__logo {
+    width: 90px;
+    height: 90px;
+  }
+
+  .scan-prompt__icon {
+    font-size: 3rem;
+    margin-bottom: var(--space-md);
+  }
+
+  .result-overlay__icon {
+    font-size: 4rem;
+  }
+
+  .result-overlay__name {
+    font-size: var(--font-size-xl);
+  }
+}
+
+
+/* ============================================
+ * FOCUS INDICATOR
+ * Accessibility — visible focus ring when
+ * tabbing through controls (WCAG 2.1 AA)
+ * ============================================ */
+:focus-visible {
+  outline: 3px solid var(--color-green);
+  outline-offset: 2px;
+}
+
+/* The hidden scan input does not need a visible focus ring */
+.scan-input:focus {
+  outline: none;
+}
+
+
+/* ============================================
+ * REDUCED MOTION
+ * Respect user/OS preference
+ * ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  .scan-prompt {
+    animation: none;
+  }
+
+  .result-overlay {
+    transition: opacity var(--duration-fast);
+    transform: none;
+  }
+
+  .result-overlay--active {
+    transform: none;
+  }
+
+  .result-overlay__icon {
+    animation: none;
+  }
+
+  .result-overlay__name,
+  .result-overlay__message,
+  .result-overlay__time {
+    animation: none;
+  }
+
+  .loading__spinner {
+    animation-duration: 1.5s;
+  }
+}

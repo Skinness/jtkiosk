@@ -65,9 +65,10 @@ img { display:block; max-width:100%; }
 .flag-stripe__band--green { flex:1; background:var(--color-green); }
 .flag-stripe__band--white { flex:1; background:var(--color-white); }
 .flag-stripe__band--red { flex:1; background:var(--color-red); }
-.header { display:flex; flex-direction:column; align-items:center; padding:var(--space-xl) var(--space-lg) var(--space-md); flex-shrink:0; }
-.header__logo { width:180px; height:180px; border-radius:50%; object-fit:cover; margin-bottom:var(--space-md); image-rendering:auto; box-shadow: 0 0 0 3px rgba(255,255,255,0.08), 0 4px 24px rgba(0,0,0,0.4); }
-.header__title { font-size:var(--font-size-xl); font-weight:700; color:var(--color-text); text-align:center; letter-spacing:0.12em; text-transform:uppercase; }
+.header { display:flex; flex-direction:row; align-items:center; justify-content:center; gap:var(--space-lg); padding:var(--space-lg) var(--space-xl) var(--space-md); flex-shrink:0; }
+.header__text { display:flex; flex-direction:column; }
+.header__logo { width:140px; height:140px; border-radius:50%; object-fit:cover; flex-shrink:0; image-rendering:auto; box-shadow: 0 0 0 3px rgba(255,255,255,0.08), 0 4px 24px rgba(0,0,0,0.4); }
+.header__title { font-size:var(--font-size-2xl); font-weight:700; color:var(--color-text); letter-spacing:0.12em; text-transform:uppercase; }
 .header__subtitle { font-size:var(--font-size-sm); font-weight:400; color:var(--color-text-muted); margin-top:var(--space-xs); letter-spacing:0.06em; text-transform:uppercase; }
 .content { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; padding:var(--space-lg); min-height:0; }
 .scan-prompt { text-align:center; animation:scan-prompt-pulse 2.8s var(--ease-in-out) infinite; will-change:transform,opacity; }
@@ -140,8 +141,10 @@ img { display:block; max-width:100%; }
 
   <header class="header">
     <img src="fest.png" alt="Memphis Italian Festival logo" id="adminLogo" class="header__logo" width="180" height="180">
-    <h1 class="header__title">Memphis Italian Festival</h1>
-    <p class="header__subtitle">Guest Check-In</p>
+    <div class="header__text">
+      <h1 class="header__title">Memphis Italian Festival</h1>
+      <p class="header__subtitle">Guest Check-In</p>
+    </div>
   </header>
 
   <main class="content">
