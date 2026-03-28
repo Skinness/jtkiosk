@@ -35,14 +35,14 @@
   --gradient-error: linear-gradient(145deg, #4a0610 0%, #7a0d1a 40%, #5e0a14 100%);
   --gradient-already: linear-gradient(145deg, #4a3a06 0%, #7a620d 40%, #5e4c0a 100%);
   --font-family: 'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
-  --font-size-xs: 1rem;
-  --font-size-sm: 1.25rem;
-  --font-size-base: 1.5rem;
-  --font-size-lg: 1.875rem;
-  --font-size-xl: 2.25rem;
-  --font-size-2xl: 3rem;
-  --font-size-3xl: 4rem;
-  --font-size-4xl: 5rem;
+  --font-size-xs: 1.5rem;
+  --font-size-sm: 1.75rem;
+  --font-size-base: 2rem;
+  --font-size-lg: 2.5rem;
+  --font-size-xl: 3.25rem;
+  --font-size-2xl: 4.5rem;
+  --font-size-3xl: 5.5rem;
+  --font-size-4xl: 7rem;
   --space-xs: 0.25rem;
   --space-sm: 0.5rem;
   --space-md: 1rem;
@@ -86,7 +86,7 @@ img { display:block; max-width:100%; }
 .result-overlay--success { background:var(--gradient-success); }
 .result-overlay--error { background:var(--gradient-error); }
 .result-overlay--already { background:var(--gradient-already); }
-.result-overlay__icon { font-size:8rem; line-height:1; margin-bottom:var(--space-xl); animation:result-icon-pop var(--duration-slow) var(--ease-out) both; }
+.result-overlay__icon { font-size:10rem; line-height:1; margin-bottom:var(--space-xl); animation:result-icon-pop var(--duration-slow) var(--ease-out) both; }
 @keyframes result-icon-pop { 0%{transform:scale(0.3);opacity:0;} 50%{transform:scale(1.12);} 100%{transform:scale(1);opacity:1;} }
 .result-overlay__name { font-size:var(--font-size-3xl); font-weight:700; text-align:center; margin-bottom:var(--space-sm); letter-spacing:0.01em; animation:result-text-slide var(--duration-normal) var(--ease-out) 100ms both; }
 .result-overlay__message { font-size:var(--font-size-xl); font-weight:400; text-align:center; opacity:0.9; animation:result-text-slide var(--duration-normal) var(--ease-out) 200ms both; }
@@ -147,7 +147,7 @@ img { display:block; max-width:100%; }
   <main class="content">
     <div class="scan-prompt" id="scanPrompt">
       <div class="scan-prompt__icon" aria-hidden="true">
-        <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke="#f0f0f0" stroke-width="2" stroke-linecap="round">
+        <svg width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="#f0f0f0" stroke-width="2" stroke-linecap="round">
           <path d="M4 7V4h3M20 7V4h-3M4 17v3h3M20 17v3h-3"/>
           <line x1="5" y1="12" x2="19" y2="12"/>
         </svg>
